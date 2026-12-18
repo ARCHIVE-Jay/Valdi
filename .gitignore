@@ -7,6 +7,9 @@ build
 public/build
 out
 
+# Private timetable exports
+/.private-data/
+
 # Environment
 .env
 .env.local

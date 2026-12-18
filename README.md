@@ -88,6 +88,12 @@ You can obtain a free access token by signing up at Mapbox.
 
 ## Usage
 
+The dashboard and module picker use the 2026/27 timetable in `public/data/specific/`.
+When updating it, keep the original export in the ignored `.private-data/` folder.
+Publish only the columns the app uses (Description, Module code, Start date,
+Start time, End date, End time, Type, Staff member(s), and Room(s)) for rows with
+a module code. Do not copy the export metadata or student roster into `public/`.
+
 ### Dashboard
 The main dashboard provides a split view (on desktop) or toggle view (on mobile) between your Timetable and the Campus Map.
 

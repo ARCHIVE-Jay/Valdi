@@ -1,13 +1,9 @@
-import { Course, Module, ScheduleItem, User } from "./types";
+import { Course, Module, User } from "./types";
 import { fetchAndParseTimetable } from "./csv-parser";
 
 const MOCK_DELAY = 500;
 
-const DATA_FILES = [
-    "/data/specific/CompSci-Level4_timetable_2526.csv",
-    "/data/specific/CompSci-Level5_timetable_2526.csv",
-    "/data/specific/CompSci-Level6_timetable_2526.csv",
-];
+const TIMETABLE_URL = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/data/specific/timetable_2026-12-18.csv`;
 
 const mock_token = Math.floor(Math.random() * 1000000).toString();
 
@@ -34,12 +30,7 @@ export const api = {
         token: string,
         courseIds: string[]
     ): Promise<Module[]> => {
-        // Fetch all CSVs
-        const allEventsPromises = DATA_FILES.map((url) =>
-            fetchAndParseTimetable(url)
-        );
-        const allEventsArrays = await Promise.all(allEventsPromises);
-        const allEvents = allEventsArrays.flat();
+        const allEvents = await fetchAndParseTimetable(TIMETABLE_URL);
 
         // Group by Module Code to create "Modules"
         const modulesMap = new Map<string, Module>();
